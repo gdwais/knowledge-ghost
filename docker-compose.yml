@@ -1,0 +1,25 @@
+version: "3.8"
+
+volumes:
+  kg-db:
+  chroma-data-knowledge-ghost:
+services:
+  db:
+    image: "postgres:13.5-alpine3.15"
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata/knowledge-ghost
+      - POSTGRES_DB=knowledge-ghost
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - kg-db:/var/lib/postgresql/data/pgdata/knowledge-ghost
+    ports:
+      - "5010:5432"
+  chromadb:
+    image: ghcr.io/chroma-core/chroma:latest
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes:
+      - chroma-data-knowledge-ghost:/chroma/chroma/
+    ports:
+      - 8010:8000

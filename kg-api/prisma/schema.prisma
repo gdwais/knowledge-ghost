@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id           String        @id @default(cuid())
+  name         String
+  slackTeamId  String        @unique @map("slack_team_id")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  users        User[]
+  transformers Transformer[]
+  channels     Channel[]
+  insights     Insight[]
+  Event        Event[]
+
+  @@map("tenants")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  tenantId    String   @map("tenant_id")
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  slackUserId String   @unique @map("slack_user_id")
+  email       String?
+  displayName String?  @map("display_name")
+  role        String // admin | member
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Channel {
+  id             String  @id @default(cuid())
+  tenantId       String  @map("tenant_id")
+  tenant         Tenant  @relation(fields: [tenantId], references: [id])
+  slackChannelId String  @unique @map("slack_channel_id")
+  name           String
+  isPrivate      Boolean @default(false) @map("is_private")
+  Event          Event[]
+
+  @@map("channels")
+}
+
+model Event {
+  id            String     @id @default(cuid())
+  tenantId      String     @map("tenant_id")
+  tenant        Tenant     @relation(fields: [tenantId], references: [id])
+  sourceType    String     @map("source_type") // slack.message | slack.file | slack.reaction
+  sourceId      String     @map("source_id") // slack ts/id
+  channelId     String?    @map("channel_id")
+  channel       Channel?   @relation(fields: [channelId], references: [id])
+  authorSlackId String?    @map("author_slack_id")
+  text          String?
+  raw           Json
+  ts            DateTime
+  createdAt     DateTime   @default(now()) @map("created_at")
+  Citation      Citation[]
+
+  @@map("events")
+}
+
+model Insight {
+  id         String     @id @default(cuid())
+  tenantId   String     @map("tenant_id")
+  tenant     Tenant     @relation(fields: [tenantId], references: [id])
+  kind       String // decision | howto | action | status | rationale | incident | faq
+  title      String
+  body       String // normalized, concise; quote-first where possible
+  tags       String[]
+  entities   Json? // projects, services, owners
+  confidence Float      @default(0.8)
+  createdBy  String?    @map("created_by") // slack user id if derived from a person
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  // embedding pointers
+  vectorId   String?    @map("vector_id") // id in Chroma
+  Citation   Citation[]
+
+  @@map("insights")
+}
+
+model Citation {
+  id        String  @id @default(cuid())
+  insightId String  @map("insight_id")
+  insight   Insight @relation(fields: [insightId], references: [id])
+  eventId   String  @map("event_id")
+  event     Event   @relation(fields: [eventId], references: [id])
+  quote     String?
+
+  @@map("citations")
+}
+
+model Transformer {
+  id        String   @id @default(cuid())
+  tenantId  String   @map("tenant_id")
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  name      String
+  enabled   Boolean  @default(true)
+  priority  Int      @default(100)
+  config    Json // see DSL below
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("transformers")
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  tenantId String   @map("tenant_id")
+  actorId  String?  @map("actor_id")
+  action   String
+  details  Json?
+  at       DateTime @default(now())
+
+  @@map("audit_logs")
+}

@@ -1,0 +1,30 @@
+{
+  "name": "kg-api",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "bun build src/server.ts --outdir dist --target node",
+    "start": "bun run src/server.ts",
+    "dev": "bun --watch src/server.ts",
+    "db:generate": "bunx prisma generate",
+    "db:push": "bunx prisma db push",
+    "db:migrate": "bunx prisma migrate dev",
+    "db:studio": "bunx prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.0",
+    "@prisma/client": "^6.16.1",
+    "dotenv": "^17.2.2",
+    "elysia": "^1.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.3",
+    "prisma": "^6.16.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

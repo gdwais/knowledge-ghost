@@ -1,0 +1,136 @@
+# Dependencies
+node_modules/
+*/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Bun
+bun.lockb
+.bun/
+
+# Build outputs
+dist/
+*/dist/
+build/
+*/build/
+out/
+*/out/
+.next/
+.nuxt/
+.output/
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
+.tscache/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# IDE/Editor files
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*.tmp
+.idea/
+*.sublime-*
+.atom/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.log
+
+# Runtime and temp files
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+.stylelintcache
+.parcel-cache/
+
+# Coverage and testing
+coverage/
+*/coverage/
+.coverage
+.nyc_output/
+junit.xml
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Cache directories
+.cache/
+.parcel-cache/
+.vite/
+*/vite/
+.eslintcache
+.stylelintcache
+
+# Temporary files
+.tmp/
+temp/
+*.tmp
+*.temp
+
+# Editor backups
+*~
+.#*
+\#*#
+.*.swp
+.*.swo
+
+# Miscellaneous
+*.tgz
+*.tar.gz
+.yarnrc.yml
+.pnp.*
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Storybook
+.out
+.storybook-out
+storybook-static
+
+# Database
+*.sqlite
+*.db
+
+# Local development
+.local/
+local/
